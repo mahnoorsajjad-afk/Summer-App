@@ -1,0 +1,141 @@
+:root{
+  --abq-purple:#6f2da8;
+  --abq-green:#41a948;
+  --summer-yellow:#FDB813;
+  --summer-orange:#ff8a00;
+  --ink:#1f2937;
+}
+.pwa-loader{
+  position:fixed;
+  inset:0;
+  z-index:999999;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#fff7cc,#e7f8e9 45%,#efe7ff);
+  transition:opacity .45s ease, visibility .45s ease;
+}
+.pwa-loader.hide{
+  opacity:0;
+  visibility:hidden;
+}
+.loader-card{
+  text-align:center;
+  padding:28px;
+  border-radius:28px;
+  background:rgba(255,255,255,.88);
+  box-shadow:0 24px 80px rgba(31,41,55,.18);
+  max-width:420px;
+  margin:16px;
+}
+.loader-card img{
+  width:112px;
+  height:112px;
+  border-radius:26px;
+  object-fit:cover;
+  box-shadow:0 12px 30px rgba(0,0,0,.16);
+}
+.loader-card h1{
+  margin:14px 0 6px;
+  font:800 1.35rem/1.2 system-ui,-apple-system,Segoe UI,sans-serif;
+  color:var(--abq-purple);
+}
+.loader-card p{
+  margin:0;
+  font:600 .95rem/1.4 system-ui,-apple-system,Segoe UI,sans-serif;
+  color:#476151;
+}
+.abq-app-header{
+  position:fixed;
+  top:10px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:99999;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:min(920px, calc(100% - 24px));
+  padding:10px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 14px 36px rgba(31,41,55,.16);
+  color:var(--ink);
+}
+.abq-app-header strong{
+  display:block;
+  font:800 .95rem/1.1 system-ui,-apple-system,Segoe UI,sans-serif;
+  color:var(--abq-purple);
+}
+.abq-app-header span{
+  display:block;
+  font:600 .75rem/1.2 system-ui,-apple-system,Segoe UI,sans-serif;
+  color:#48604b;
+}
+.abq-header-logo,.kg-header-logo{
+  width:42px;
+  height:42px;
+  object-fit:contain;
+  border-radius:12px;
+  background:white;
+}
+.kg-header-logo{
+  margin-left:auto;
+}
+.install-banner{
+  position:fixed;
+  left:50%;
+  bottom:16px;
+  transform:translateX(-50%);
+  z-index:100000;
+  width:min(680px, calc(100% - 24px));
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  border-radius:20px;
+  background:linear-gradient(135deg,var(--abq-purple),#8b4ac5);
+  color:white;
+  box-shadow:0 20px 60px rgba(31,41,55,.25);
+  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+}
+.install-banner strong{display:block;font-weight:800;}
+.install-banner span{display:block;font-size:.86rem;opacity:.9;}
+.install-banner button{
+  border:0;
+  border-radius:999px;
+  padding:10px 14px;
+  cursor:pointer;
+  font-weight:800;
+}
+#install-app-button{
+  margin-left:auto;
+  background:var(--summer-yellow);
+  color:#352000;
+}
+#dismiss-install-button{
+  background:rgba(255,255,255,.16);
+  color:white;
+  font-size:20px;
+  line-height:1;
+  width:38px;
+  height:38px;
+  padding:0;
+}
+@media (max-width:640px){
+  .abq-app-header{
+    top:8px;
+    border-radius:22px;
+  }
+  .kg-header-logo{display:none;}
+  .abq-app-header strong{font-size:.84rem;}
+  .abq-app-header span{font-size:.68rem;}
+  .install-banner{
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+  #install-app-button{margin-left:0;}
+}
+@media (display-mode:standalone){
+  .install-banner{display:none!important;}
+}
